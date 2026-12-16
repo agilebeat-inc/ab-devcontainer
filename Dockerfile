@@ -54,7 +54,7 @@ RUN groupadd --gid $HOST_GID $HOST_GROUPNAME \
 # ********************************************************
 # install terraform - see https://developer.hashicorp.com/terraform/install#linux
 # ********************************************************
-COPY --from=hashicorp/terraform:1.17.3 /bin/terraform /usr/local/bin/terraform
+# COPY --from=hashicorp/terraform:1.17.3 /bin/terraform /usr/local/bin/terraform
 
 # ********************************************************
 # * Install go utils                                     *
@@ -122,7 +122,7 @@ RUN export ARCH=$(uname -m | sed -e 's/x86_64/amd64/' -e 's/aarch64/arm64/') && 
 # ********************************************************
 # * Install yq                                           *
 # ********************************************************
-COPY --from=mikefarah/yq:4.54.3 /usr/bin/yq /usr/local/bin/yq
+COPY --from=mikefarah/yq:4.55.1 /usr/bin/yq /usr/local/bin/yq
 
 
 # ********************************************************
@@ -153,7 +153,7 @@ RUN export ARCH=$(uname -m) && \
 # * Install uv + python             *
 # ***********************************
 # note: default python in uv 0.13+ is 3.15
-COPY --from=ghcr.io/astral-sh/uv:0.13.14 /uv /uvx /usr/local/bin/
+COPY --from=ghcr.io/astral-sh/uv:0.13.16 /uv /uvx /usr/local/bin/
 ENV UV_PYTHON_INSTALL_DIR=/usr/local/share/uv/python
 RUN uv python install 3.15 && \
     ln -s "$(uv python find 3.15)" /usr/local/bin/python3 && \
