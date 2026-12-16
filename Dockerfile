@@ -47,9 +47,10 @@ RUN groupadd --gid $HOST_GID $HOST_GROUPNAME \
     && groupadd -f docker && usermod -aG docker $HOST_USERNAME \
     && install -d -o $HOST_USERNAME -g $HOST_GROUPNAME -m 0700 $HOST_HOME/.aws
 
-# install node (is this needed when we have containers?)
-# COPY --from=node:26 /usr/local/bin/ /usr/local/bin/
-# COPY --from=node:26 /usr/local/lib/node_modules/ /usr/local/lib/node_modules/
+# install node for AWS cdk
+# using node 24 per supported versions: https://docs.aws.amazon.com/cdk/v2/guide/node-versions.html
+COPY --from=node:24 /usr/local/bin/ /usr/local/bin/
+COPY --from=node:24 /usr/local/lib/node_modules/ /usr/local/lib/node_modules/
 
 # ********************************************************
 # install terraform - see https://developer.hashicorp.com/terraform/install#linux
