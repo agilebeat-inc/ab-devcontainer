@@ -16,7 +16,6 @@
                 },
                 "terminal.integrated.defaultProfile.linux": "bash",
 				"go.toolsManagement.checkForUpdates": "local",
-				"go.useLanguageServer": true,
 				"go.gopath": "/home/vscode/go"
             },
 
@@ -40,7 +39,6 @@
 	// Use 'forwardPorts' to make a list of ports inside the container available locally.
     // "forwardPorts": [3001, 3306, 8983, 9001],
     "mounts": [
-        "source=${localEnv:HOME}/.aws/credentials,target=/home/vscode/.aws/credentials,type=bind",
         "source=${localEnv:HOME}/.kube,target=/home/vscode/.kube,type=bind",
         "source=${localEnv:HOME}/.ab-kind,target=/home/vscode/.ab-kind,type=bind",
         "source=/var/run/docker.sock,target=/var/run/docker.sock,type=bind",
@@ -52,7 +50,7 @@
     "initializeCommand": [
         "bash",
         "-lc",
-        "mkdir -p ~/.aws ~/.kube ~/.ab-kind ~/.ssh && touch ~/.aws/credentials"
+        "mkdir -p ~/.kube ~/.ab-kind ~/.ssh"
     ],
     "postStartCommand": [
         "/bin/sh",
@@ -78,9 +76,6 @@
         },
         "8080": {
             "label": "geoserver"
-        },
-        "9000": {
-            "label": "MinIO"
         },
         "19530":{
             "label": "milvus",
