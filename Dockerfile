@@ -12,7 +12,7 @@ WORKDIR /tmp
 # - networking utilties
 RUN apt-get update && \
   apt-get install -y \
-  bind9-dnsutils ca-certificates curl git iproute2 iputils-ping jq less locales lsof \
+  bind9-dnsutils ca-certificates curl gettext-base git iproute2 iputils-ping jq less locales lsof \
   netcat-openbsd nmap strace sudo traceroute time unzip vim wget \
   && echo "en_US.UTF-8 UTF-8" > /etc/locale.gen \
   && locale-gen \
